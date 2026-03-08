@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Name — Academic Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green:      #1a3d2b;
+      --green-mid:  #2c5f42;
+      --green-light:#e8f0eb;
+      --red:        #8b1a1a;
+      --red-light:  #c0392b;
+      --cream:      #f7f4ef;
+      --ink:        #1c1c1c;
+      --muted:      #5a5a5a;
+      --border:     #d0ccc4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── PROFILE PHOTO ── */
+    .profile-photo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      animation: fadeUp 0.8s 0.05s ease both;
+    }
+
+    .profile-circle {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--green);
+      box-shadow: 0 0 0 3px var(--red), 0 8px 32px rgba(26,61,43,0.18);
+      background: var(--green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .profile-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-circle-placeholder {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .profile-name-tag {
+      text-align: center;
+    }
+
+    .profile-name-tag strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--green);
+    }
+
+    .profile-name-tag span {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    /* ── INLINE BIO LINKS ── */
+    .bio-link {
+      color: var(--red);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(139,26,26,0.35);
+      transition: color 0.2s, border-color 0.2s;
+      font-style: italic;
+    }
+    .bio-link:hover {
+      color: var(--red-light);
+      border-color: var(--red-light);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      margin-top: 56px;
+      padding: 6rem 3rem 5rem;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 4rem;
+      max-width: 1100px;
+      margin-left: auto; margin-right: auto;
+      width: 100%;
+      min-height: 80vh;
+      align-items: center;
+    }
+
+    .hero-text { animation: fadeUp 0.8s ease both; }
+
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.2rem;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--green);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--red);
+    }
+
+    .hero-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .hero-bio {
+      font-size: 1.2rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--ink);
+      max-width: 46ch;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-bio em { font-style: italic; color: var(--green-mid); }
+
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.8rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      transition: all 0.22s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: var(--cream);
+      border-color: var(--green);
+    }
+    .btn-primary:hover {
+      background: var(--green-mid);
+      border-color: var(--green-mid);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--red);
+      border-color: var(--red);
+    }
+    .btn-outline:hover {
+      background: var(--red);
+      color: #fff;
+    }
+
+    /* ── HERO CARD PANEL ── */
+    .hero-card {
+      background: var(--green);
+      padding: 2.5rem;
+      animation: fadeUp 0.8s 0.15s ease both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--red);
+    }
+
+    .hero-card-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(232,240,235,0.5);
+      margin-bottom: 1.5rem;
+    }
+
+    .quick-links { list-style: none; }
+
+    .quick-links li {
+      border-bottom: 1px solid rgba(232,240,235,0.12);
+      padding: 1.1rem 0;
+    }
+
+    .quick-links li:last-child { border-bottom: none; }
+
+    .quick-links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--green-light);
+      font-size: 1.1rem;
+      font-weight: 300;
+      transition: color 0.2s;
+    }
+
+    .quick-links a:hover { color: #fff; }
+
+    .quick-links a:hover .link-arrow { transform: translateX(4px); color: var(--red-light); }
+
+    .link-arrow {
+      font-size: 1rem;
+      transition: transform 0.2s, color 0.2s;
+      color: var(--red-light);
+    }
+
+    .link-sub {
+      display: block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      color: rgba(232,240,235,0.4);
+      margin-top: 0.2rem;
+    }
+
+    /* ── SECTION DIVIDER ── */
+    .divider {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 3rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── HIGHLIGHTS STRIP ── */
+    .highlights {
+      background: var(--green-light);
+      padding: 3.5rem;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .highlights-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .highlights-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 2rem;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .highlight-item h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--green);
+      margin-bottom: 0.4rem;
+    }
+
+    .highlight-item p {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top: auto;
+      background: var(--green);
+      color: rgba(232,240,235,0.5);
+      padding: 2rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    footer p {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+    }
+
+    footer a {
+      color: var(--red-light);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: #fff; }
+
+    /* ── ANIMATION ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 1.5rem; }
+      .hero { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 2rem; min-height: auto; }
+      .profile-photo-wrap { flex-direction: row; justify-content: flex-start; align-items: center; }
+      .profile-circle { width: 120px; height: 120px; }
+      .highlights { padding: 2.5rem 1.5rem; }
+      .highlights-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3rem;
+      height: 56px;
+      border-bottom: 2px solid var(--red);
+    }
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--green-light);
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .nav-logo:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="index.html">YOUR NAME</a>
+  </nav>
+
+  <!-- NAV -->
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" style="margin-top:56px;">
+
+      <!-- PROFILE PHOTO -->
+      <div class="profile-photo-wrap">
+        <div class="profile-circle">
+          <!-- REPLACE: swap the div below with <img src="photo.jpg" alt="Your Name"> -->
+          <div class="profile-circle-placeholder">Your<br>Photo<br>Here</div>
+        </div>
+        <div class="profile-name-tag">
+          <strong>Your Name</strong>
+          <span>YOUR POSITION</span>
+        </div>
+      </div>
+      <div class="hero-text">
+        <p class="hero-eyebrow">Academic Profile</p>
+        <h1>Your <em>Name</em></h1>
+        <p class="hero-title">YOUR POSITION · YOUR INSTITUTION</p>
+        <p class="hero-bio">
+          <!-- REPLACE this paragraph with your own bio. The links below connect to your pages —
+               just reword them naturally into your sentences. For example:
+               "I am a researcher at X University. Learn more <a href="about/...">about me</a>,
+               read my <a href="publications/...">publications</a>, browse my
+               <a href="teaching/...">teaching</a>, or download my <a href="cv/...">CV</a>." -->
+          Write your bio here. You can weave your page links naturally into the text — for
+          instance, find out more <a class="bio-link" href="about/index.html">about me</a>,
+          explore my <a class="bio-link" href="publications/index.html">publications and research</a>,
+          see what I <a class="bio-link" href="teaching/index.html">teach</a>, or download
+          my <a class="bio-link" href="cv/index.html">CV</a>.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="publications/index.html">View Research</a>
+          <a class="btn btn-outline" href="cv/index.html">Download CV</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© <span id="yr"></span> YOUR NAME · Academic Profile</p>
+    <p>Built with <a href="https://pages.github.com">GitHub Pages</a></p>
+  </footer>
+
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>

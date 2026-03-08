@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery — Your Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared.css">
+  <style>
+    .gallery-intro {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 60ch;
+      margin-bottom: 3rem;
+    }
+
+    /* ── GRID ── */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem;
+    }
+
+    /* Full-width feature slot for photo 1 */
+    .photo-item:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .photo-item:first-child .photo-frame {
+      aspect-ratio: 16/7;
+    }
+
+    /* ── PHOTO CARD ── */
+    .photo-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: var(--green-light);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.25s;
+    }
+
+    .photo-frame:hover {
+      box-shadow: 0 4px 24px rgba(26,61,43,0.12);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Placeholder shown when no <img> is present */
+    .photo-placeholder-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: var(--green-mid);
+      pointer-events: none;
+    }
+
+    .photo-placeholder-label .ph-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: rgba(44,95,66,0.15);
+      line-height: 1;
+    }
+
+    .photo-placeholder-label .ph-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(44,95,66,0.4);
+    }
+
+    /* ── CAPTION ── */
+    .photo-caption {
+      border-left: 3px solid var(--green);
+      padding: 0.9rem 1rem;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      transition: border-left-color 0.2s;
+    }
+
+    .photo-item:hover .photo-caption {
+      border-left-color: var(--red);
+    }
+
+    .caption-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.3rem;
+    }
+
+    .caption-title {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--green);
+      margin-bottom: 0.25rem;
+    }
+
+    .caption-desc {
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none;
+      position: fixed; inset: 0;
+      z-index: 200;
+      background: rgba(26,61,43,0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      max-width: 900px;
+      width: 100%;
+      position: relative;
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      display: block;
+      border: 2px solid var(--red);
+    }
+
+    .lightbox-caption {
+      background: var(--green);
+      color: var(--green-light);
+      padding: 0.8rem 1.2rem;
+      font-size: 0.95rem;
+      font-weight: 300;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -2.5rem; right: 0;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--green-light);
+      background: none;
+      border: none;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+
+    .lightbox-close:hover { opacity: 1; }
+
+    @media (max-width: 700px) {
+      .photo-grid { grid-template-columns: 1fr; }
+      .photo-item:first-child { grid-column: auto; }
+      .photo-item:first-child .photo-frame { aspect-ratio: 4/3; }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3rem;
+      height: 56px;
+      border-bottom: 2px solid var(--red);
+    }
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--green-light);
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .nav-logo:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="../index.html">YOUR NAME</a>
+  </nav>
+
+  <main class="page-shell" style="margin-top:56px;">
+    <p class="page-eyebrow">Visual Record</p>
+    <h1 class="page-title">Photo <em>Gallery</em></h1>
+    <hr class="page-rule">
+
+    <p class="gallery-intro">
+      <!-- REPLACE: A short note on what these photos show — fieldwork, conferences, lab life, etc. -->
+      A selection of images from fieldwork, research visits, conferences, and academic life.
+      Click any image to enlarge.
+    </p>
+
+    <div class="photo-grid">
+
+      <!-- ── PHOTO 1 (featured, full width) ── -->
+      <div class="photo-item">
+        <div class="photo-frame" onclick="openLightbox('photo1.jpg', 'Title of Photo 1', 'Full description for the lightbox view.')">
+          <!-- REPLACE: <img src="../images/photo1.jpg" alt="Photo 1 description"> -->
+          <div class="photo-placeholder-label">
+            <span class="ph-num">1</span>
+            <span class="ph-text">Featured Photo</span>
+          </div>
+        </div>
+        <div class="photo-caption">
+          <p class="caption-tag">Featured</p>
+          <p class="caption-title">Title of Photo 1</p>
+          <p class="caption-desc">
+            <!-- REPLACE -->
+            Description of this photo — where it was taken, what it shows, why it matters to your research or life.
+          </p>
+        </div>
+      </div>
+
+      <!-- ── PHOTO 2 ── -->
+      <div class="photo-item">
+        <div class="photo-frame" onclick="openLightbox('photo2.jpg', 'Title of Photo 2', 'Description for photo 2.')">
+          <div class="photo-placeholder-label">
+            <span class="ph-num">2</span>
+            <span class="ph-text">Add Image</span>
+          </div>
+        </div>
+        <div class="photo-caption">
+          <p class="caption-tag">Category / Year</p>
+          <p class="caption-title">Title of Photo 2</p>
+          <p class="caption-desc"><!-- REPLACE --> Description of this image.</p>
+        </div>
+      </div>
+
+      <!-- ── PHOTO 3 ── -->
+      <div class="photo-item">
+        <div class="photo-frame" onclick="openLightbox('photo3.jpg', 'Title of Photo 3', 'Description for photo 3.')">
+          <div class="photo-placeholder-label">
+            <span class="ph-num">3</span>
+            <span class="ph-text">Add Image</span>
+          </div>
+        </div>
+        <div class="photo-caption">
+          <p class="caption-tag">Category / Year</p>
+          <p class="caption-title">Title of Photo 3</p>
+          <p class="caption-desc"><!-- REPLACE --> Description of this image.</p>
+        </div>
+      </div>
+
+      <!-- ── PHOTO 4 ── -->
+      <div class="photo-item">
+        <div class="photo-frame" onclick="openLightbox('photo4.jpg', 'Title of Photo 4', 'Description for photo 4.')">
+          <div class="photo-placeholder-label">
+            <span class="ph-num">4</span>
+            <span class="ph-text">Add Image</span>
+          </div>
+        </div>
+        <div class="photo-caption">
+          <p class="caption-tag">Category / Year</p>
+          <p class="caption-title">Title of Photo 4</p>
+          <p class="caption-desc"><!-- REPLACE --> Description of this image.</p>
+        </div>
+      </div>
+
+      <!-- ── PHOTO 5 ── -->
+      <div class="photo-item">
+        <div class="photo-frame" onclick="openLightbox('photo5.jpg', 'Title of Photo 5', 'Description for photo 5.')">
+          <div class="photo-placeholder-label">
+            <span class="ph-num">5</span>
+            <span class="ph-text">Add Image</span>
+          </div>
+        </div>
+        <div class="photo-caption">
+          <p class="caption-tag">Category / Year</p>
+          <p class="caption-title">Title of Photo 5</p>
+          <p class="caption-desc"><!-- REPLACE --> Description of this image.</p>
+        </div>
+      </div>
+
+      <!-- ── PHOTO 6 ── -->
+      <div class="photo-item">
+        <div class="photo-frame" onclick="openLightbox('photo6.jpg', 'Title of Photo 6', 'Description for photo 6.')">
+          <div class="photo-placeholder-label">
+            <span class="ph-num">6</span>
+            <span class="ph-text">Add Image</span>
+          </div>
+        </div>
+        <div class="photo-caption">
+          <p class="caption-tag">Category / Year</p>
+          <p class="caption-title">Title of Photo 6</p>
+          <p class="caption-desc"><!-- REPLACE --> Description of this image.</p>
+        </div>
+      </div>
+
+      <!-- ── PHOTO 7 ── -->
+      <div class="photo-item">
+        <div class="photo-frame" onclick="openLightbox('photo7.jpg', 'Title of Photo 7', 'Description for photo 7.')">
+          <div class="photo-placeholder-label">
+            <span class="ph-num">7</span>
+            <span class="ph-text">Add Image</span>
+          </div>
+        </div>
+        <div class="photo-caption">
+          <p class="caption-tag">Category / Year</p>
+          <p class="caption-title">Title of Photo 7</p>
+          <p class="caption-desc"><!-- REPLACE --> Description of this image.</p>
+        </div>
+      </div>
+
+      <!-- ── PHOTO 8 ── -->
+      <div class="photo-item">
+        <div class="photo-frame" onclick="openLightbox('photo8.jpg', 'Title of Photo 8', 'Description for photo 8.')">
+          <div class="photo-placeholder-label">
+            <span class="ph-num">8</span>
+            <span class="ph-text">Add Image</span>
+          </div>
+        </div>
+        <div class="photo-caption">
+          <p class="caption-tag">Category / Year</p>
+          <p class="caption-title">Title of Photo 8</p>
+          <p class="caption-desc"><!-- REPLACE --> Description of this image.</p>
+        </div>
+      </div>
+
+      <!-- ── PHOTO 9 ── -->
+      <div class="photo-item">
+        <div class="photo-frame" onclick="openLightbox('photo9.jpg', 'Title of Photo 9', 'Description for photo 9.')">
+          <div class="photo-placeholder-label">
+            <span class="ph-num">9</span>
+            <span class="ph-text">Add Image</span>
+          </div>
+        </div>
+        <div class="photo-caption">
+          <p class="caption-tag">Category / Year</p>
+          <p class="caption-title">Title of Photo 9</p>
+          <p class="caption-desc"><!-- REPLACE --> Description of this image.</p>
+        </div>
+      </div>
+
+      <!-- ── PHOTO 10 ── -->
+      <div class="photo-item">
+        <div class="photo-frame" onclick="openLightbox('photo10.jpg', 'Title of Photo 10', 'Description for photo 10.')">
+          <div class="photo-placeholder-label">
+            <span class="ph-num">10</span>
+            <span class="ph-text">Add Image</span>
+          </div>
+        </div>
+        <div class="photo-caption">
+          <p class="caption-tag">Category / Year</p>
+          <p class="caption-title">Title of Photo 10</p>
+          <p class="caption-desc"><!-- REPLACE --> Description of this image.</p>
+        </div>
+      </div>
+
+    </div><!-- end .photo-grid -->
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightbox()">✕ Close</button>
+      <img id="lb-img" src="" alt="">
+      <div class="lightbox-caption" id="lb-caption"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© <span id="yr"></span> YOUR NAME</p>
+    <p><a href="../about/index.html">← Back to About</a></p>
+  </footer>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    function openLightbox(src, title, desc) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lb-img');
+      const cap = document.getElementById('lb-caption');
+      // Only open lightbox if the frame has a real img child
+      const frame = event.currentTarget;
+      const realImg = frame.querySelector('img');
+      if (!realImg) return; // placeholder — no image yet
+      img.src = realImg.src;
+      img.alt = title;
+      cap.textContent = title + (desc ? ' — ' + desc : '');
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>

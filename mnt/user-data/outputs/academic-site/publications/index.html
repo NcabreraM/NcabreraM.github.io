@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Publications — Your Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared.css">
+  <style>
+    .filter-bar {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--cream);
+    }
+
+    .year-group { margin-bottom: 3rem; }
+
+    .year-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .year-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .pub-authors {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    .pub-authors strong { color: var(--green-mid); }
+
+    .pub-journal {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .pub-links {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .section-intro {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 60ch;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── PUB ROWS ── */
+    .year-group { margin-bottom: 2.5rem; }
+
+    .year-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .year-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .pub-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 2rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pub-row:last-child { border-bottom: none; }
+
+    .pub-row-title {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--green);
+      margin-bottom: 0.2rem;
+    }
+
+    .pub-row-authors {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .pub-row-authors strong { color: var(--green-mid); }
+
+    .pub-row-journal {
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    .pub-row-links {
+      display: flex;
+      gap: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .pub-row-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    .pub-row-links a:hover { color: var(--red-light); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3rem;
+      height: 56px;
+      border-bottom: 2px solid var(--red);
+    }
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--green-light);
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .nav-logo:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="../index.html">YOUR NAME</a>
+  </nav>
+
+  <main class="page-shell" style="margin-top:56px;">
+    <p class="page-eyebrow">Research</p>
+    <h1 class="page-title">Publications &amp; <em>Projects</em></h1>
+    <hr class="page-rule">
+
+    <p class="section-intro">
+      <!-- REPLACE: Brief note on your publication record or research overview -->
+      A selection of peer-reviewed articles, book chapters, and ongoing research projects.
+      For a complete list, see my <a href="../cv/index.html" style="color:var(--red);">CV</a> or
+      <a href="#" style="color:var(--red);">Google Scholar profile</a>.
+    </p>
+
+    <!-- ── 2024 ── -->
+    <div class="year-group">
+      <p class="year-label">2024</p>
+
+      <div class="pub-row" data-type="journal">
+        <div class="pub-row-main">
+          <p class="pub-row-title"><!-- REPLACE --> Title of Your Most Recent Publication</p>
+          <p class="pub-row-authors"><strong>Your Name</strong>, Co-Author A, Co-Author B</p>
+          <p class="pub-row-journal">Journal Name, Volume(Issue), pp. 000–000</p>
+        </div>
+        <div class="pub-row-links">
+          <a href="#">DOI</a>
+          <a href="#">PDF</a>
+        </div>
+      </div>
+
+      <div class="pub-row" data-type="preprint">
+        <div class="pub-row-main">
+          <p class="pub-row-title"><!-- REPLACE --> Title of a Preprint or Working Paper</p>
+          <p class="pub-row-authors"><strong>Your Name</strong>, Co-Author C</p>
+          <p class="pub-row-journal">arXiv / SSRN / OSF Preprints, 2024</p>
+        </div>
+        <div class="pub-row-links">
+          <a href="#">Preprint</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 2023 ── -->
+    <div class="year-group">
+      <p class="year-label">2023</p>
+
+      <div class="pub-row" data-type="chapter">
+        <div class="pub-row-main">
+          <p class="pub-row-title"><!-- REPLACE --> Title of Book Chapter</p>
+          <p class="pub-row-authors"><strong>Your Name</strong></p>
+          <p class="pub-row-journal">In: Editor(s) (Eds.), <em>Book Title</em>. Publisher.</p>
+        </div>
+        <div class="pub-row-links">
+          <a href="#">Link</a>
+        </div>
+      </div>
+
+      <div class="pub-row" data-type="journal">
+        <div class="pub-row-main">
+          <p class="pub-row-title"><!-- REPLACE --> Title of Another Journal Article</p>
+          <p class="pub-row-authors"><strong>Your Name</strong>, Co-Author D</p>
+          <p class="pub-row-journal">Another Journal, Volume(Issue), pp. 000–000</p>
+        </div>
+        <div class="pub-row-links">
+          <a href="#">DOI</a>
+          <a href="#">PDF</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ONGOING ── -->
+    <div class="year-group">
+      <p class="year-label">Ongoing</p>
+
+      <div class="pub-row" data-type="project">
+        <div class="pub-row-main">
+          <p class="pub-row-title"><!-- REPLACE --> Name of Current Research Project</p>
+          <p class="pub-row-authors">Funded by: <strong>Funding Body / Grant Reference</strong></p>
+        </div>
+        <div class="pub-row-links">
+          <a href="#">Project Page</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>© <span id="yr"></span> YOUR NAME</p>
+    <p><a href="../index.html">← Home</a></p>
+  </footer>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    function filterPubs(type, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.card[data-type]').forEach(card => {
+        card.style.display = (type === 'all' || card.dataset.type === type) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

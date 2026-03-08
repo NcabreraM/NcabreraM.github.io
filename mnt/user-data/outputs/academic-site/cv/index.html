@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CV — Your Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared.css">
+  <style>
+    .cv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .cv-section { margin-bottom: 3rem; }
+
+    .cv-section-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .cv-section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .cv-row {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 1.5rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cv-row:last-child { border-bottom: none; }
+
+    .cv-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding-top: 0.15rem;
+    }
+
+    .cv-entry h3 {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--green);
+      margin-bottom: 0.15rem;
+    }
+
+    .cv-entry p {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .cv-entry em { font-style: italic; }
+
+    .cv-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border: 1px solid var(--green-mid);
+      color: var(--green-mid);
+    }
+
+    @media (max-width: 600px) {
+      .cv-row { grid-template-columns: 1fr; gap: 0.3rem; }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3rem;
+      height: 56px;
+      border-bottom: 2px solid var(--red);
+    }
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--green-light);
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .nav-logo:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="../index.html">YOUR NAME</a>
+  </nav>
+
+  <main class="page-shell" style="margin-top:56px;">
+    <div class="cv-header">
+      <div>
+        <p class="page-eyebrow">Curriculum Vitae</p>
+        <h1 class="page-title">Academic <em>Record</em></h1>
+      </div>
+      <!-- REPLACE href with link to your PDF CV -->
+      <a class="btn btn-outline" href="cv.pdf" download>Download PDF</a>
+    </div>
+    <hr class="page-rule" style="margin-top:0;">
+
+    <!-- EDUCATION -->
+    <div class="cv-section">
+      <p class="cv-section-title">Education</p>
+
+      <div class="cv-row">
+        <span class="cv-date">2018 – 2022</span>
+        <div class="cv-entry">
+          <h3>PhD in Your Discipline</h3>
+          <p><em>Your University</em>, City, Country</p>
+          <p>Thesis: "Title of your doctoral thesis"</p>
+          <p>Supervisor: Prof. Supervisor Name</p>
+        </div>
+      </div>
+
+      <div class="cv-row">
+        <span class="cv-date">2016 – 2018</span>
+        <div class="cv-entry">
+          <h3>MSc / MA in Your Field</h3>
+          <p><em>Your University</em>, City, Country</p>
+          <p>Distinction / Merit / Grade — optional</p>
+        </div>
+      </div>
+
+      <div class="cv-row">
+        <span class="cv-date">2013 – 2016</span>
+        <div class="cv-entry">
+          <h3>BSc / BA in Your Undergraduate Field</h3>
+          <p><em>Your University</em>, City, Country</p>
+          <p>First Class / 2:1 — optional</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- POSITIONS -->
+    <div class="cv-section">
+      <p class="cv-section-title">Academic Positions</p>
+
+      <div class="cv-row">
+        <span class="cv-date">2023 – Present</span>
+        <div class="cv-entry">
+          <h3>Your Current Position</h3>
+          <p><em>Your Department</em>, Your Institution</p>
+        </div>
+      </div>
+
+      <div class="cv-row">
+        <span class="cv-date">2022 – 2023</span>
+        <div class="cv-entry">
+          <h3>Postdoctoral Researcher / Previous Role</h3>
+          <p><em>Previous Department</em>, Previous Institution</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRANTS & AWARDS -->
+    <div class="cv-section">
+      <p class="cv-section-title">Grants &amp; Awards</p>
+
+      <div class="cv-row">
+        <span class="cv-date">2024</span>
+        <div class="cv-entry">
+          <h3>Name of Grant or Award</h3>
+          <p>Funding Body — £/€/$ Amount</p>
+        </div>
+      </div>
+
+      <div class="cv-row">
+        <span class="cv-date">2022</span>
+        <div class="cv-entry">
+          <h3>Another Grant or Award</h3>
+          <p>Funding Body — £/€/$ Amount</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEACHING -->
+    <div class="cv-section">
+      <p class="cv-section-title">Teaching &amp; Supervision</p>
+
+      <div class="cv-row">
+        <span class="cv-date">2023 – Present</span>
+        <div class="cv-entry">
+          <h3>Course Name / Module Code</h3>
+          <p><em>Your Institution</em> — Role (Lecturer / Seminar Leader / Tutor)</p>
+        </div>
+      </div>
+
+      <div class="cv-row">
+        <span class="cv-date">2021 – 2022</span>
+        <div class="cv-entry">
+          <h3>Another Course / Teaching Role</h3>
+          <p><em>Institution</em> — Role</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="cv-section">
+      <p class="cv-section-title">Skills &amp; Tools</p>
+      <!-- REPLACE tags with your own skills -->
+      <div class="cv-skills">
+        <span class="skill-tag">R</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Statistics</span>
+        <span class="skill-tag">Skill Four</span>
+        <span class="skill-tag">Skill Five</span>
+        <span class="skill-tag">Skill Six</span>
+        <span class="skill-tag">Skill Seven</span>
+        <span class="skill-tag">Skill Eight</span>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>© <span id="yr"></span> YOUR NAME — Last updated <span id="updated"></span></p>
+    <p><a href="../index.html">← Home</a></p>
+  </footer>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    document.getElementById('updated').textContent = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+  </script>
+</body>
+</html>

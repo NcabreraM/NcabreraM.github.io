@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Teaching — Your Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared.css">
+  <style>
+    .teaching-intro {
+      font-size: 1.15rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--ink);
+      max-width: 68ch;
+      margin-bottom: 3rem;
+    }
+
+    /* ── PHILOSOPHY BOX ── */
+    .philosophy-block {
+      border-left: 4px solid var(--red);
+      padding: 1.5rem 2rem;
+      background: var(--green-light);
+      margin-bottom: 3.5rem;
+      max-width: 68ch;
+    }
+
+    .philosophy-block p {
+      font-size: 1.2rem;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.75;
+      color: var(--green);
+    }
+
+    .philosophy-block cite {
+      display: block;
+      margin-top: 0.8rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+      font-style: normal;
+    }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── PROSE ROWS ── */
+    .prose-rows { margin-bottom: 1rem; }
+
+    .prose-row {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 1.5rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .prose-row:last-child { border-bottom: none; }
+
+    .prose-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding-top: 0.15rem;
+    }
+
+    .prose-title {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--green);
+      margin-bottom: 0.2rem;
+    }
+
+    .prose-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    /* ── RESOURCES ── */
+    .resources-list { list-style: none; margin-bottom: 3rem; }
+
+    .resources-list li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--ink);
+    }
+
+    .resources-list li:last-child { border-bottom: none; }
+
+    .resource-icon {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+      min-width: 55px;
+    }
+
+    .resources-list a {
+      color: var(--green-mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .resources-list a:hover { color: var(--red); }
+
+    @media (max-width: 650px) {
+      .supervision-grid { grid-template-columns: 1fr; }
+      .course-year { margin-left: 0; }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3rem;
+      height: 56px;
+      border-bottom: 2px solid var(--red);
+    }
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--green-light);
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .nav-logo:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="../index.html">YOUR NAME</a>
+  </nav>
+
+  <main class="page-shell" style="margin-top:56px;">
+    <p class="page-eyebrow">Education &amp; Pedagogy</p>
+    <h1 class="page-title">Teaching &amp; <em>Supervision</em></h1>
+    <hr class="page-rule">
+
+    <!-- TEACHING PHILOSOPHY -->
+    <p class="teaching-intro">
+      <!-- REPLACE: Brief intro to your approach to teaching -->
+      An overview of your teaching interests, the levels you teach at, and the kinds of
+      learning environments you create. This is your chance to communicate your commitment
+      to students and your pedagogical approach.
+    </p>
+
+    <div class="philosophy-block">
+      <p>
+        <!-- REPLACE: A short statement of your teaching philosophy — one or two sentences -->
+        "Write a sentence or two that captures your core belief about what good teaching looks like
+        — what you hope students take away, and how you approach the classroom."
+      </p>
+      <cite>— Teaching Philosophy Statement</cite>
+    </div>
+
+    <!-- CURRENT COURSES -->
+    <p class="section-label">Current Courses</p>
+
+    <div class="prose-rows">
+      <div class="prose-row">
+        <span class="prose-date">2024–25</span>
+        <div class="prose-entry">
+          <p class="prose-title"><!-- REPLACE --> Title of Your Course</p>
+          <p class="prose-sub">Undergraduate · Role: Lecturer · Your Institution</p>
+        </div>
+      </div>
+      <div class="prose-row">
+        <span class="prose-date">2024–25</span>
+        <div class="prose-entry">
+          <p class="prose-title"><!-- REPLACE --> Title of Another Course</p>
+          <p class="prose-sub">Postgraduate · Role: Seminar Leader · Your Institution</p>
+        </div>
+      </div>
+      <div class="prose-row">
+        <span class="prose-date">2024–25</span>
+        <div class="prose-entry">
+          <p class="prose-title"><!-- REPLACE --> Title of a Third Course</p>
+          <p class="prose-sub">Undergraduate · Role: Tutor · Your Institution</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAST COURSES -->
+    <p class="section-label" style="margin-top:3rem;">Past Courses</p>
+
+    <div class="prose-rows">
+      <div class="prose-row">
+        <span class="prose-date">2022–23</span>
+        <div class="prose-entry">
+          <p class="prose-title"><!-- REPLACE --> Title of a Past Course</p>
+          <p class="prose-sub">Undergraduate · Role: Lecturer · Previous Institution</p>
+        </div>
+      </div>
+      <div class="prose-row">
+        <span class="prose-date">2021–22</span>
+        <div class="prose-entry">
+          <p class="prose-title"><!-- REPLACE --> Title of Another Past Course</p>
+          <p class="prose-sub">Postgraduate · Role: Teaching Assistant · Previous Institution</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUPERVISION -->
+    <p class="section-label" style="margin-top:3rem;">Student Supervision</p>
+
+    <div class="prose-rows">
+      <div class="prose-row">
+        <span class="prose-date">Current</span>
+        <div class="prose-entry">
+          <p class="prose-title"><!-- REPLACE --> Student Name</p>
+          <p class="prose-sub">PhD · Thesis title or research area</p>
+        </div>
+      </div>
+      <div class="prose-row">
+        <span class="prose-date">Current</span>
+        <div class="prose-entry">
+          <p class="prose-title"><!-- REPLACE --> Student Name</p>
+          <p class="prose-sub">PhD · Thesis title or research area</p>
+        </div>
+      </div>
+      <div class="prose-row">
+        <span class="prose-date">2023</span>
+        <div class="prose-entry">
+          <p class="prose-title"><!-- REPLACE --> Student Name</p>
+          <p class="prose-sub">Masters · Dissertation title. Now at: next position/institution</p>
+        </div>
+      </div>
+      <div class="prose-row">
+        <span class="prose-date">2024</span>
+        <div class="prose-entry">
+          <p class="prose-title"><!-- REPLACE --> Student Name</p>
+          <p class="prose-sub">Undergraduate · Project title or topic area</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEACHING RESOURCES -->
+    <p class="section-label">Resources &amp; Materials</p>
+
+    <ul class="resources-list">
+      <li>
+        <span class="resource-icon">Slides</span>
+        <a href="#">Lecture slides for Course Title (Year)</a>
+      </li>
+      <li>
+        <span class="resource-icon">Reading</span>
+        <a href="#">Annotated reading list — Course Title</a>
+      </li>
+      <li>
+        <span class="resource-icon">Notes</span>
+        <a href="#">Module handbook — Course Title (PDF)</a>
+      </li>
+      <li>
+        <span class="resource-icon">Code</span>
+        <a href="#">R / Python workshop materials on GitHub</a>
+      </li>
+    </ul>
+
+  </main>
+
+  <footer>
+    <p>© <span id="yr"></span> YOUR NAME</p>
+    <p><a href="../index.html">← Home</a></p>
+  </footer>
+
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>

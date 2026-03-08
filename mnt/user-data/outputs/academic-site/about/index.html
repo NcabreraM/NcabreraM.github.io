@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — Your Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared.css">
+  <style>
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    /* Profile photo placeholder */
+    .photo-block {
+      position: sticky;
+      top: 80px;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-placeholder::after {
+      content: 'Your Photo';
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(232,240,235,0.3);
+    }
+
+    .photo-caption {
+      margin-top: 1rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .photo-caption strong {
+      display: block;
+      color: var(--green);
+      font-weight: 400;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-list {
+      margin-top: 1.5rem;
+      list-style: none;
+    }
+
+    .contact-list li {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .contact-list li:last-child { border-bottom: none; }
+
+    .contact-list span.label {
+      color: var(--red);
+      min-width: 60px;
+    }
+
+    .contact-list a {
+      color: var(--green-mid);
+      text-decoration: none;
+    }
+
+    .contact-list a:hover { color: var(--red); }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .photo-block { position: static; }
+      .photo-placeholder { aspect-ratio: 1/1; }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3rem;
+      height: 56px;
+      border-bottom: 2px solid var(--red);
+    }
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--green-light);
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .nav-logo:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="../index.html">YOUR NAME</a>
+  </nav>
+
+  <main class="page-shell" style="margin-top:56px;">
+    <p class="page-eyebrow">About Me</p>
+    <h1 class="page-title">Background &amp; <em>Interests</em></h1>
+    <hr class="page-rule">
+
+    <div class="about-grid">
+      <!-- PROSE CONTENT -->
+      <div class="prose">
+        <p>
+          <!-- REPLACE: Opening paragraph. Who are you? What is your role and where are you based? -->
+          Write a compelling introduction here. Describe your current position, your institution,
+          and what draws you to your field. This is where readers form their first impression of
+          your academic identity.
+        </p>
+
+        <h2>Research Interests</h2>
+        <p>
+          <!-- REPLACE: Describe your core research themes and questions -->
+          Outline the central questions that motivate your research. What problems are you trying
+          to solve? What methods do you employ? What communities or bodies of knowledge does your
+          work engage with?
+        </p>
+        <p>
+          You can add a second paragraph here to expand on specific sub-topics, theoretical
+          frameworks, or interdisciplinary connections that define your scholarly work.
+        </p>
+
+        <h2>Academic Background</h2>
+        <p>
+          <!-- REPLACE: PhD, postdoc, degrees etc. -->
+          Describe your educational and professional trajectory. Where did you receive your
+          training? What positions have shaped your intellectual development? Feel free to
+          mention mentors, labs, or collaborative networks that have been significant.
+        </p>
+
+        <h2>Beyond Research</h2>
+        <p>
+          <!-- REPLACE: Teaching, outreach, personal interests — optional -->
+          This optional section is a good place to mention teaching philosophy, science
+          communication efforts, or personal interests that contextualise who you are beyond
+          your published work.
+        </p>
+
+        <!-- GALLERY LINK BANNER -->
+        <div style="margin-top: 2.5rem; border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 2rem; gap: 1.5rem; background: var(--green-light); flex-wrap: wrap;">
+          <div>
+            <p style="font-family:'DM Mono',monospace; font-size:0.62rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--red); margin-bottom:0.4rem;">Visual Record</p>
+            <p style="font-size:1.2rem; font-weight:400; color:var(--green); margin-bottom:0.3rem;">Photo Gallery</p>
+            <p style="font-size:0.95rem; font-weight:300; color:var(--muted);">10 images from fieldwork, conferences &amp; academic life</p>
+          </div>
+          <a href="../gallery/index.html" style="display:inline-block; padding:0.7rem 1.8rem; font-family:'DM Mono',monospace; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; text-decoration:none; background:var(--green); color:var(--cream); border:1.5px solid var(--green); transition:all 0.22s; white-space:nowrap;" onmouseover="this.style.background='#2c5f42'" onmouseout="this.style.background='#1a3d2b'">View Gallery →</a>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="photo-block">
+        <div class="photo-placeholder"></div>
+        <div class="photo-caption">
+          <strong>YOUR NAME</strong>
+          YOUR POSITION<br>
+          YOUR DEPARTMENT<br>
+          YOUR INSTITUTION
+        </div>
+
+        <ul class="contact-list">
+          <li><span class="label">Email</span><a href="/cdn-cgi/l/email-protection#2a53455f6a4f524b475a464f04494547"><span class="__cf_email__" data-cfemail="770e180237120f161a071b125914181a">[email&#160;protected]</span></a></li>
+          <li><span class="label">Scholar</span><a href="#">Google Scholar</a></li>
+          <li><span class="label">ORCID</span><a href="#">0000-0000-0000-0000</a></li>
+          <li><span class="label">GitHub</span><a href="#">github.com/you</a></li>
+          <li><span class="label">Twitter</span><a href="#">@yourhandle</a></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© <span id="yr"></span> YOUR NAME</p>
+    <p><a href="../index.html">← Home
